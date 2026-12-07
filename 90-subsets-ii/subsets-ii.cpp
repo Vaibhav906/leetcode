@@ -1,13 +1,12 @@
 class Solution {
 public:
-    void helper(vector<int>& nums, int i, vector<int>& ds,
-                vector<vector<int>>& ans) {
+    void helper(vector<int>& nums, int i,
+                vector<int>& ds, vector<vector<int>>& ans) {
 
         ans.push_back(ds);
 
         for(int j = i; j < nums.size(); j++) {
 
-            // Skip duplicates at the same recursion level
             if(j > i && nums[j] == nums[j-1])
                 continue;
 
@@ -15,7 +14,6 @@ public:
 
             helper(nums, j + 1, ds, ans);
 
-            // Backtracking
             ds.pop_back();
         }
     }
