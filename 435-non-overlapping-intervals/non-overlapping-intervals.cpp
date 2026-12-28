@@ -6,7 +6,7 @@ public:
             return a[0] < b[0];
         });
         int count = 0 ; 
-        int s = intervals[0][0], e= intervals[0][1];
+        int e= intervals[0][1];
         for (int i = 1; i < intervals.size(); i++) {
             if (e > intervals[i][0]) {
                 count++;
@@ -14,8 +14,6 @@ public:
                 e = intervals[i][1];
             }
         }
-
         return count;
-        
     }
 };
